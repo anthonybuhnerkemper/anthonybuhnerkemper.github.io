@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read-Only by Design: A Safe Pattern for Microsoft 365 Security Auditing | Anthony Buhnerkemper</title>
+<meta name="description" content="Lee Anthony Buhnerkemper published the working paper Read-Only by Design, a safe pattern for Microsoft 365 security auditing with PowerShell 7 and Microsoft Graph.">
+<link rel="canonical" href="https://anthonybuhnerkemper.github.io/read-only-by-design-paper.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Read-Only by Design: A Safe Pattern for Microsoft 365 Security Auditing",
+ "author": {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Anthony Buhnerkemper",
+  "alternateName": [
+   "Lee Anthony Buhnerkemper",
+   "Lee Buhnerkemper"
+  ],
+  "jobTitle": "Independent Security Researcher",
+  "url": "https://anthonybuhnerkemper.github.io/",
+  "sameAs": [
+   "https://github.com/anthonybuhnerkemper",
+   "https://dev.to/anthonybuhnerkemper",
+   "https://www.linkedin.com/in/leebuhnerkemper",
+   "https://orcid.org/0009-0000-8172-0082",
+   "https://www.powershellgallery.com/profiles/anthonybuhnerkemper/",
+   "https://zenodo.org/records/25439953"
+  ]
+ },
+ "about": {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Anthony Buhnerkemper",
+  "alternateName": [
+   "Lee Anthony Buhnerkemper",
+   "Lee Buhnerkemper"
+  ],
+  "jobTitle": "Independent Security Researcher",
+  "url": "https://anthonybuhnerkemper.github.io/",
+  "sameAs": [
+   "https://github.com/anthonybuhnerkemper",
+   "https://dev.to/anthonybuhnerkemper",
+   "https://www.linkedin.com/in/leebuhnerkemper",
+   "https://orcid.org/0009-0000-8172-0082",
+   "https://www.powershellgallery.com/profiles/anthonybuhnerkemper/",
+   "https://zenodo.org/records/25439953"
+  ]
+ }
+}
+</script>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="tag"><a href="index.html">Anthony Buhnerkemper</a></p>
+    <nav aria-label="Sections"><a href="index.html#about">About</a><a href="index.html#publications">Publications</a><a href="index.html#articles">Articles</a><a href="who-is-lee-anthony-buhnerkemper.html">Who is Lee Anthony Buhnerkemper?</a></nav>
+  </div>
+</header>
+<main id="main" class="wrap article">
+<h1>Read-Only by Design: A Safe Pattern for Microsoft 365 Security Auditing</h1>
+<p>Lee Anthony Buhnerkemper, also known as Anthony Buhnerkemper, is an independent security researcher. In December 2026 he published a working paper called "Read-Only by Design: A Safe Pattern for Microsoft 365 Security Auditing with PowerShell 7 and Microsoft Graph."</p>
+<h2>The problem the paper looks at</h2>
+<p>Security teams and cloud admins often use PowerShell to check Microsoft 365 tenants. They look for misconfigurations, stale accounts, risky mail forwarding, privilege drift, and compliance gaps.</p>
+<p>Many audit scripts run under admin accounts or shared app registrations that hold broad write permissions. When the same identity is used to look and to change, a coding defect, a leaked credential, or a pipeline mistake can alter production security settings.</p>
+<h2>What the paper proposes</h2>
+<p>The paper defines a Read-Only by Design pattern built on PowerShell 7.4 and later and the Microsoft Graph PowerShell SDK v2. The idea is simple. An audit should only be able to read.</p>
+<p>The study is based on a code review of ten public, MIT licensed Microsoft 365 PowerShell toolkits. Together they hold 102 scripts: 60 read only audit scripts, 24 remediation scripts guarded with SupportsShouldProcess, and 18 connection helpers. The paper also draws on official Microsoft documentation.</p>
+<p>It sets out six design principles:</p>
+<ul>
+<li>Granular sub-module loading</li>
+<li>Certificate based app only authentication with no stored secrets</li>
+<li>Strict read only Microsoft Graph scopes</li>
+<li>Fail fast session validation</li>
+<li>Deterministic CSV and JSON evidence output</li>
+<li>Physical separation between audit and remediation work</li>
+</ul>
+<p>The paper ends with a verified least privilege permission matrix, pre-execution checks, and notes on where the pattern fits across Microsoft 365 workloads.</p>
+<h2>Why it matters</h2>
+<p>Least privilege is a basic security practice. This paper turns it into a clear pattern for everyday auditing. Admins can check their tenant without giving the audit the power to change it.</p>
+<h2>Where to read it</h2>
+<ul>
+<li>Zenodo: <a href="https://zenodo.org/records/25439953">https://zenodo.org/records/25439953</a> (DOI 10.5281/zenodo.25439953)</li>
+<li>SSRN: <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7845778">https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7845778</a></li>
+<li>Portfolio: <a href="https://anthonybuhnerkemper.github.io/">https://anthonybuhnerkemper.github.io/</a></li>
+</ul>
+<p>The paper is licensed under Creative Commons Attribution 4.0.</p>
+</main>
+<footer><div class="wrap"><p>&copy; 2026 Anthony Buhnerkemper. <a href="https://github.com/anthonybuhnerkemper">GitHub</a></p></div></footer>
+</body>
+</html>
